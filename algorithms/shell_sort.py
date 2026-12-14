@@ -18,11 +18,14 @@ def shell_sort(array):
                     array[j] = array[j - gap]
                     j -= gap
                 else:
+                    steps.append(("no_swap", j - gap, j, array.copy()))
                     break
 
             # Insert the element into its correct position
             array[j] = temp
-            steps.append(("swap", i, j, array.copy()))
+            if j != i:
+                steps.append(("swap", i, j, array.copy()))
+                steps.append(("no_swap", i, j, array.copy()))
 
         # Reduce the gap
         gap //= 2

@@ -12,6 +12,7 @@ def bubble_sort(array):
             if array[j] > array[j+1]:
                 array[j], array[j+1] = array[j+1], array[j]
                 steps.append(("swap", j, j+1, array.copy()))
+                steps.append(("no_swap", j, j+1, array.copy()))
             else:
                 steps.append(("no_swap", j, j+1, array.copy()))
     # When sorting has been completed

@@ -159,7 +159,7 @@ while run:
                 start_sorting(algorithm_names[next_index])
 
             elif btn_slower.collidepoint(event.pos):
-                step_delay = min(300, step_delay + 50)
+                step_delay = min(800, step_delay + 50)
 
             elif btn_faster.collidepoint(event.pos):
                 step_delay = max(0, step_delay - 50)
