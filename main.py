@@ -1,6 +1,9 @@
 import pygame
 from algorithms.bubble_sort import bubble_sort
 from algorithms.selection_sort import selection_sort
+from algorithms.insertion_sort import insertion_sort
+from algorithms.shell_sort import shell_sort
+from algorithms.bogo_sort import bogo_sort
 
 # variables
 run = True
@@ -11,7 +14,10 @@ array_duplicate = array_original.copy()
 
 algorithms = {
     "Bubble Sort": bubble_sort,
-    "Selection Sort": selection_sort
+    "Selection Sort": selection_sort,
+    "Insertion Sort": insertion_sort,
+    "Shell Sort": shell_sort,
+    "Bogo Sort": bogo_sort
 }
 algorithm_names = []
 for name in algorithms.keys():
@@ -113,6 +119,9 @@ while run:
         # Determine the bar's color
         color = white
 
+        if current_action == "done" or finished:
+            color = green
+        
         if i == highlight_i or i == highlight_j:
             if current_action == "compare":
                 color = yellow
@@ -120,11 +129,7 @@ while run:
                 color = red
             elif current_action == "no_swap":
                 color = green
-            elif current_action == "done":
-                color = green
 
-        if finished:
-            color = green
 
         # draw the bar on the screen
         pygame.draw.rect(
@@ -166,15 +171,24 @@ while run:
         if current_step < len(steps):
             current_action = steps[current_step][0]
 
-            # for "done", dont fetch i and j
-            if current_action != "done":
+            # for "done", "shuffle" and Bogo sorting algorithm dont fetch i and j
+            if current_action not in ("done", "shuffle") and selected_algorithm != "Bogo Sort":
                 highlight_i = steps[current_step][1]
                 highlight_j = steps[current_step][2]
+            else:
+                highlight_i = None
+                highlight_j = None
 
             array_duplicate = steps[current_step][-1].copy()
-
-            # go to the next step
             current_step += 1
+
+            if current_action == "done":
+                finished = True
+
+        # For Bogo sort, if the list is not sorted yet, call the function again
+        elif selected_algorithm == "Bogo Sort":
+            next_steps = bogo_sort(array_duplicate)
+            steps.extend(next_steps)
 
         else:
             finished = True
