@@ -12,7 +12,7 @@ A visualization of selected sorting algorithms to make understanding how differe
     ```
 3. Check whether Python and pip are installed
     ```
-    python --version # at least 3.13.x expected
+    python --version # Python 3.13.x recommended; 3.14+ requires pygame-ce
     pip --version
     ```
 4. Install pygame
@@ -32,3 +32,7 @@ Sorting-algorithm-visualizations/
 ├── main.py          # Application entry point
 └── algorithms/      # Algorithm logic files
 ```
+
+## Authors
+[![Rasmus Kessel](https://img.shields.io/badge/Rasmus%20Kessel-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rasmus-Kessel)
+[![Carmen Jõekalda](https://img.shields.io/badge/Carmen%20Jõekalda-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/carmenjoekalda)
